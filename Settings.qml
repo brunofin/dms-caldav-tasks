@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -63,7 +64,7 @@ PluginSettings {
                     color: Theme.surfaceText
                     elide: Text.ElideRight
                 }
-                DankButton {
+                DButton {
                     id: editConnectionButton
                     text: "Edit"
                     enabled: !backend.busy
@@ -99,7 +100,7 @@ PluginSettings {
                 color: Theme.surfaceText
                 font.weight: Font.Medium
             }
-            DankDropdown {
+            DDropdown {
                 width: parent.width
                 dropdownWidth: width
                 options: ["Direct CalDAV", "System accounts (Evolution)"]
@@ -111,7 +112,7 @@ PluginSettings {
                         nameInput.text = "System accounts (Evolution)"
                 }
             }
-            DankTextField { id: nameInput; width: parent.width; placeholderText: "Connection name (Personal, Work…)" }
+            DTextField { id: nameInput; width: parent.width; placeholderText: "Connection name (Personal, Work…)" }
             StyledText {
                 width: parent.width
                 visible: root.provider === "evolution"
@@ -119,16 +120,16 @@ PluginSettings {
                 color: Theme.surfaceVariantText
                 wrapMode: Text.WordWrap
             }
-            DankTextField { id: urlInput; visible: root.provider === "caldav"; width: parent.width; placeholderText: "https://server.example/caldav/" }
-            DankTextField { id: usernameInput; visible: root.provider === "caldav"; width: parent.width; placeholderText: "Username" }
-            DankTextField {
+            DTextField { id: urlInput; visible: root.provider === "caldav"; width: parent.width; placeholderText: "https://server.example/caldav/" }
+            DTextField { id: usernameInput; visible: root.provider === "caldav"; width: parent.width; placeholderText: "Username" }
+            DTextField {
                 id: passwordInput
                 visible: root.provider === "caldav"
                 width: parent.width
                 placeholderText: root.editingId ? "App password (blank keeps existing)" : "App password"
                 echoMode: TextInput.Password
             }
-            DankToggle {
+            DToggle {
                 id: enabledInput
                 objectName: "connectionEnabledToggle"
                 width: parent.width
@@ -138,7 +139,7 @@ PluginSettings {
             }
             Row {
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: "Save connection"
                     onClicked: backend.run({action: "save_source", source: {
                         id: root.editingId, provider: root.provider, name: nameInput.text, url: urlInput.text,
@@ -146,9 +147,9 @@ PluginSettings {
                         enabled: enabledInput.checked
                     }})
                 }
-                DankButton { text: "New / Cancel"; onClicked: root.clearForm() }
+                DButton { text: "New / Cancel"; onClicked: root.clearForm() }
             }
-            DankButton {
+            DButton {
                 visible: root.editingId !== ""
                 text: root.confirmingRemoval ? "Confirm disconnect (server tasks are kept)" : "Disconnect account"
                 onClicked: {

@@ -10,8 +10,8 @@ RUNTIME = [ROOT / "CalDAVTasks.qml", ROOT / "Settings.qml", *sorted((ROOT / "UI"
 
 class UIStandardsTests(unittest.TestCase):
     def test_native_list_and_toggle(self):
-        self.assertRegex((ROOT / "CalDAVTasks.qml").read_text(), r"\bDankListView\s*\{")
-        self.assertRegex((ROOT / "Settings.qml").read_text(), r"\bDankToggle\s*\{")
+        self.assertRegex((ROOT / "CalDAVTasks.qml").read_text(), r"\bDListView\s*\{")
+        self.assertRegex((ROOT / "Settings.qml").read_text(), r"\bDToggle\s*\{")
 
     def test_no_raw_controls_or_attached_tooltips(self):
         pattern = r"\b(?:CheckBox|ListView|ScrollBar|ToolTip)\s*\{|\bToolTip\."

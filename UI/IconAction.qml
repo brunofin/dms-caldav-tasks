@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -18,7 +19,7 @@ Rectangle {
     Accessible.role: Accessible.Button
     Keys.onReturnPressed: clicked()
     Keys.onSpacePressed: clicked()
-    DankIcon {
+    DIcon {
         anchors.centerIn: parent
         name: root.iconName
         size: Theme.iconSizeSmall
@@ -34,7 +35,7 @@ Rectangle {
         onPressed: tooltip.hide()
         onClicked: root.clicked()
     }
-    DankTooltipV2 { id: tooltip; objectName: "actionTooltip" }
+    DTooltipV2 { id: tooltip; objectName: "actionTooltip" }
     onVisibleChanged: { if (!visible) tooltip.hide() }
     onEnabledChanged: { if (!enabled) tooltip.hide() }
 }

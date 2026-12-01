@@ -194,7 +194,7 @@ ShellRoot {
             root.settings.provider = "evolution"
             const enabledToggle = root.findItem(root.settings, "connectionEnabledToggle")
             if (!enabledToggle || typeof enabledToggle.handleClick !== "function") {
-                console.error("SMOKE FAILURE: connection settings must use the native DankToggle")
+                console.error("SMOKE FAILURE: connection settings must use the native DToggle")
             } else {
                 enabledToggle.toggled(false)
                 if (enabledToggle.checked) console.error("SMOKE FAILURE: disabled connection draft must update")
@@ -203,7 +203,7 @@ ShellRoot {
             }
             const nativeList = root.findItem(root.popout, "groupedTaskList")
             if (!nativeList || nativeList.mouseWheelSpeed === undefined || !nativeList.ScrollBar.vertical)
-                console.error("SMOKE FAILURE: grouped view must use the native DankListView and scrollbar")
+                console.error("SMOKE FAILURE: grouped view must use the native DListView and scrollbar")
             const iconComponent = Qt.createComponent("file://" + Quickshell.env("CALDAV_TASKS_PROJECT") + "/UI/IconAction.qml")
             root.iconFixture = iconComponent.createObject(scene.contentItem, {label: "Action test", iconName: "edit"})
             if (!root.iconFixture) {

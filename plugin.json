@@ -3,6 +3,7 @@
     "name": "CalDAV Tasks",
     "description": "CalDAV and Evolution system task sources with a Dank Todo-inspired interface",
     "version": "0.5.1",
+    "requires_dms": ">=2.0.0",
     "license": "MIT",
     "author": "Bruno Finger",
     "icon": "checklist",

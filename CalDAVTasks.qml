@@ -5,6 +5,7 @@ import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
 import "UI" as TaskUi
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -278,7 +279,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: root.activeCount > 0 ? "checklist" : "check_circle"
                 size: Theme.iconSizeSmall
                 color: root.activeCount > 0 ? Theme.primary : Theme.surfaceVariantText
@@ -296,7 +297,7 @@ PluginComponent {
     verticalBarPill: Component {
         Column {
             spacing: Theme.spacingXS
-            DankIcon { name: "checklist"; size: Theme.iconSizeSmall; color: Theme.primary; anchors.horizontalCenter: parent.horizontalCenter }
+            DIcon { name: "checklist"; size: Theme.iconSizeSmall; color: Theme.primary; anchors.horizontalCenter: parent.horizontalCenter }
             StyledText { text: root.pillCountLabel(); visible: text.length > 0; color: Theme.surfaceVariantText; anchors.horizontalCenter: parent.horizontalCenter }
         }
     }
@@ -355,7 +356,7 @@ PluginComponent {
                                 onPressed: connectionTooltip.hide()
                                 onClicked: root.revealSource(modelData.id)
                             }
-                            DankTooltipV2 { id: connectionTooltip }
+                            DTooltipV2 { id: connectionTooltip }
                             onVisibleChanged: { if (!visible) connectionTooltip.hide() }
                         }
                     }
@@ -402,16 +403,16 @@ PluginComponent {
                         wrapMode: Text.WordWrap
                         color: Theme.surfaceText
                     }
-                    DankTextField { width: parent.width; text: root.listDraft; onTextEdited: root.listDraft = text; enabled: !root.busy }
+                    DTextField { width: parent.width; text: root.listDraft; onTextEdited: root.listDraft = text; enabled: !root.busy }
                     Row {
                         spacing: Theme.spacingS
-                        DankButton {
+                        DButton {
                             text: root.listOperation && root.listOperation.action === "delete_list" ? "Delete permanently" : "Save list"
                             enabled: !root.busy && root.listDraft.trim() !== "" && root.listOperation !== null &&
                                 (root.listOperation.action !== "delete_list" || root.listDraft === root.listOperation.name)
                             onClicked: { if (root.run(root.listOperation.action, Object.assign({}, root.listOperation, {text: root.listDraft, confirm: root.listDraft}))) root.submitting = "list" }
                         }
-                        DankButton { text: "Cancel"; enabled: !root.busy; onClicked: root.listOperation = null }
+                        DButton { text: "Cancel"; enabled: !root.busy; onClicked: root.listOperation = null }
                     }
                 }
                 Column {
@@ -427,16 +428,16 @@ PluginComponent {
                     }
                     Row {
                         spacing: Theme.spacingS
-                        DankButton {
+                        DButton {
                             text: "Delete task"
                             enabled: !root.busy && root.pendingDelete !== null && root.listWritable(root.pendingDelete.listId)
                             onClicked: { if (root.run("delete_task", Object.assign({}, root.pendingDelete, {confirm: true}))) root.submitting = "delete" }
                         }
-                        DankButton { text: "Cancel"; enabled: !root.busy; onClicked: root.pendingDelete = null }
+                        DButton { text: "Cancel"; enabled: !root.busy; onClicked: root.pendingDelete = null }
                     }
                 }
 
-                DankListView {
+                DListView {
                     id: groupedList
                     objectName: "groupedTaskList"
                     width: parent.width
@@ -581,7 +582,7 @@ PluginComponent {
                                     height: input.height
                                     spacing: Theme.spacingXS
                                     enabled: !root.busy && root.listWritable(rowLoader.row.list.id)
-                                    DankTextField {
+                                    DTextField {
                                         id: input
                                         width: parent.width - submit.width - cancel.width - Theme.spacingXS * 2
                                         text: root.draftText
